@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atemschutz Blaufelden</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#b3121d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atemschutz">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1716;--mut:#655b58;--soft:#f5f0ee;--line:#ddd4d0;--red:#b3121d;--redtx:#b3121d;--lime:#d9e600;--sig:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;--korb:#1c1a1b}
+@media(prefers-color-scheme:dark){:root{--bg:#191413;--ink:#f6efec;--mut:#b9aca7;--soft:#282120;--line:#453a37;--red:#a3111b;--redtx:#ff8d86;--korb:#a79d99}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom));overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--sig);line-height:1.1}h2{font-size:24px}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--red);flex:none;margin:0}
+label{display:block;font-weight:600;font-size:15px}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+:focus-visible{outline:3px solid #1b7fd6;outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:16px}.mut{color:var(--mut);font-size:14px}
+.btn{padding:10px 18px;border-radius:8px;font-weight:600;background:var(--soft)}.pri{background:var(--red);color:#fff}.lime{background:var(--lime);color:#1d1716}.full{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.btn{flex:1 1 auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--red);color:#fff}.top .w{display:flex;align-items:center;gap:10px;min-height:60px}
+.top h1{font-size:25px;flex:1}.top{padding-top:env(safe-area-inset-top)}
+.tape{height:12px;background:repeating-linear-gradient(-45deg,var(--lime) 0 18px,#b3121d 18px 36px)}
+#net{display:block;width:100%;background:var(--lime);color:#1d1716;padding:8px 16px;text-align:center;font-weight:600}
+main section{padding-top:22px}main section>h2{margin-bottom:12px}
+</style>
+<header class="top"><div class="w"><h1>Atemschutz Blaufelden</h1></div></header>
+<div class="tape" aria-hidden="true"></div>
+<button id="net" data-a="netz" aria-live="polite" hidden></button>
+
+<style>
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px}
+.go button{border-radius:10px;padding:14px;text-align:left;font:700 21px/1.1 var(--sig);min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.go span{font:500 14px/1.3 Barlow,sans-serif}
+.trucks{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.truck{padding:0;display:block;width:100%;text-align:left}.truck svg{display:block;width:100%;height:auto}
+.truck text{font-family:var(--sig);font-weight:700}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.places button{background:var(--soft);border-radius:10px;padding:12px 14px;text-align:left}.places b{font:700 30px/1 var(--sig);display:block}
+.item{display:flex;width:100%;gap:12px;align-items:center;text-align:left;padding:11px 2px;border-bottom:1px solid var(--line);min-height:62px}
+.item>span:first-child{flex:1}.item b{font:700 18px/1.2 var(--sig);display:block}.item small{color:var(--mut);font-size:14px;display:block}
+.tag{font-weight:600;font-size:14px;padding:4px 9px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.tag.late{background:var(--red);color:#fff}.tag.soon{background:var(--lime);color:#1d1716}
+.cols{column-width:420px;column-gap:32px}.cols .item{break-inside:avoid}
+</style>
+<style>
+#login{max-width:440px;margin:auto;padding:28px 16px}#login form{display:grid;gap:16px}#login img{width:96px;height:96px;border-radius:22px}
+.hint{background:var(--lime);color:#1d1716;border-radius:10px;padding:12px 14px;font-weight:500}
+.vgl{display:grid;gap:8px}.vgl div{background:var(--soft);border-radius:10px;padding:12px}.vgl b{display:block}
+body.aus main,body.aus nav{display:none}
+</style>
+<div id="login" hidden><form id="lf"><img src="icon-192.png" alt=""><h2>Anmelden</h2><p id="lhint" class="hint" hidden></p><label>Name<input id="l-name" required autocomplete="username" autocapitalize="words" spellcheck="false"></label><label>PIN<input id="l-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="current-password" title="6 Ziffern"></label><p class="err" id="le" role="alert"></p><button class="btn pri full">Anmelden</button><button type="button" class="btn full" id="inst" data-a="install" hidden>App installieren</button></form></div>
+<main class="w">
+<div id="v-uebersicht">
+  <div class="go"><button class="lime" data-a="scan">QR-Code scannen<span>Gerät öffnen und umlagern</span></button><button class="pri" data-a="tausch">Tausch nach Einsatz<span>Benutztes raus, neues rein</span></button></div>
+  <section><h2>Auf den Fahrzeugen</h2><div class="trucks" id="trucks"></div><div class="places" id="places"></div></section>
+  <section><h2>Als Nächstes zu tun</h2><div id="todo" class="cols"><p class="mut">Daten werden geladen …</p></div></section>
+</div>
+
+<style>
+.filt{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:16px}.filt>:first-child{grid-column:1/-1}
+@media(min-width:700px){.filt{grid-template-columns:2fr 1fr 1fr}.filt>:first-child{grid-column:auto}}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 2px}
+</style>
+<div id="v-bestand" hidden>
+  <div class="filt"><input id="q" type="search" placeholder="Nummer, Ort, Notiz suchen" aria-label="Suchen" autocomplete="off"><select id="fart" aria-label="Art"><option value="">Alle Arten</option><option>Gerät</option><option>Maske</option><option>Flasche</option><option>Filter</option></select><select id="fort" aria-label="Lagerort"></select></div>
+  <div class="hd"><span class="mut" id="cnt"></span><button class="btn" data-a="neu">Neu anlegen</button></div>
+  <div id="list" class="cols"></div>
+</div>
+
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:4px;margin-top:16px}.seg button{border-radius:7px;font-weight:600}.seg [aria-pressed=true]{background:var(--red);color:#fff}
+.month{font:700 20px var(--sig);padding:18px 0 4px}
+.bulk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding-top:16px;align-items:end}
+.pick{display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-weight:400;break-inside:avoid}.pick span{flex:1}.pick b{font:700 17px var(--sig);display:block}
+#bgo{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));margin-top:14px;box-shadow:0 0 0 4px var(--bg)}
+</style>
+<div id="v-termine" hidden>
+  <div class="seg"><button data-a="tmode" data-v="plan" aria-pressed="true">Fälligkeiten</button><button data-a="tmode" data-v="bulk" aria-pressed="false">Termine eintragen</button></div>
+  <div id="tplan"><div style="padding-top:14px"><select id="tfeld" aria-label="Prüfungsart"></select></div><div id="tlist"></div></div>
+  <div id="tbulk" hidden>
+    <div class="bulk"><label>Prüfung<select id="bfeld"></select></label><label>Art<select id="bart"><option>Gerät</option><option>Maske</option><option>Flasche</option><option>Filter</option></select></label><label>Lagerort<select id="bort"></select></label><label>Neuer Termin<input type="date" id="bdat"></label></div>
+    <div class="hd"><span class="mut" id="bcnt"></span><button class="btn" data-a="ball">Alle auswählen</button></div>
+    <div id="blist" class="cols"></div><button class="btn pri full" id="bgo" data-a="bgo">Termin eintragen</button>
+  </div>
+</div>
+
+<div id="v-protokoll" hidden>
+  <section><h2>Listen</h2><div class="row"><button class="btn" data-a="pdf">Fahrzeugliste als PDF</button><button class="btn" data-a="csv">Alle Daten als CSV</button></div></section>
+  <section><h2>Dieses Handy</h2><p id="ich"></p><p class="mut" id="stand" style="margin:4px 0 12px"></p><div class="row"><button class="btn" data-a="jetzt">Jetzt abgleichen</button><button class="btn" data-a="logout">Abmelden</button></div></section>
+  <section><h2>Protokoll</h2><div id="log"></div></section>
+</div>
+</main>
+
+<style>
+nav{padding-bottom:env(safe-area-inset-bottom);position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;height:72px}
+nav button{height:100%;font-weight:600;font-size:14px;color:var(--mut);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--redtx)}
+nav .scan{background:var(--lime);color:#1d1716;border-radius:20px;width:72px;height:72px;margin:-24px auto 0;box-shadow:0 0 0 5px var(--bg)}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(600px,100%);max-width:100%;max-height:92%;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto}
+@media(min-width:700px){dialog{margin:auto;border-radius:18px}}
+dialog::backdrop{background:#120b0abf}.dh{position:sticky;top:0;z-index:2;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px}.dh h2{flex:1;font-size:23px}.dh button{font-weight:600;padding:0 12px}
+.db{padding:16px 18px calc(26px + env(safe-area-inset-bottom));display:grid;gap:16px}
+.orte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.orte button{border-radius:10px;background:var(--soft);font:700 17px/1.15 var(--sig);min-height:60px;padding:6px}.orte .on{background:var(--ink);color:var(--bg)}
+.orte .car{background:var(--red);color:#fff}.orte .zaw{background:var(--lime);color:#1d1716}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{font-weight:600;text-align:right;overflow-wrap:anywhere;max-width:220px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}.chk{display:flex;align-items:center;gap:10px;min-height:48px}
+#cam{position:relative;background:#120b0a;border-radius:12px;overflow:hidden;aspect-ratio:1}#cam video{width:100%;height:100%;object-fit:cover;display:block}#cam i{position:absolute;inset:18%;border:4px solid var(--lime);border-radius:14px}
+.file{position:relative;display:block;text-align:center;padding:13px;font-size:16px}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%;margin:0}
+.chips{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.chips legend{font-weight:600;font-size:15px;padding:0 0 6px}.chips .mut{font-weight:400}.chips label{position:relative}.chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}.chips span:not(.mut){display:grid;place-items:center;min-height:60px;border-radius:10px;background:var(--soft);font:700 24px var(--sig)}.chips input:checked+span{background:var(--red);color:#fff}.chips input:focus-visible+span{outline:3px solid #1b7fd6;outline-offset:2px}
+.swap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.swap div{background:var(--soft);border-radius:10px;padding:12px}.swap b{font:700 19px var(--sig);display:block}
+#toast{position:fixed;inset:auto 12px calc(100px + env(safe-area-inset-bottom));margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;z-index:9;border:0;width:auto}#toast span{flex:1;padding:8px 0}#toast button{font-weight:700;padding:0 12px;text-decoration:underline}
+#toast:popover-open{display:flex}#toast:not(:popover-open){display:none}
+.err{color:var(--redtx);font-weight:600}
+</style>
+<nav aria-label="Hauptmenü"><div>
+<button data-a="nav" data-v="uebersicht"><svg viewBox="0 0 24 24"><path d="M2 17V7h12v10M14 10h4l4 4v3h-2M2 17h2m4 0h8"/><circle cx="6" cy="17.500" r="2"/><circle cx="18" cy="17.500" r="2"/></svg>Übersicht</button>
+<button data-a="nav" data-v="bestand"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Bestand</button>
+<button class="scan" data-a="scan"><svg viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 9h3v3H8zM14 9h2M14 13h2v2M8 15h3"/></svg>Scan</button>
+<button data-a="nav" data-v="termine"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Termine</button>
+<button data-a="nav" data-v="protokoll"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Protokoll</button>
+</div></nav>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button data-a="close">Schließen</button></div><div class="db" id="dbody"></div></dialog>
+<div id="toast" popover="manual" role="status"><span></span><button data-a="undo">Rückgängig</button></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" crossorigin="anonymous" async></script>
+<script src="app.js"></script>
+</body>
+</html>
