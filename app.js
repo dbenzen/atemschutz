@@ -197,11 +197,41 @@ const nav=v=>{S.v=v;draw();scrollTo(0,0);try{history.replaceState(null,'','#'+v)
 function sheet(t,h,d){stopCam();S.dlg=d||null;$('dt').textContent=t;$('dbody').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 function shut(){stopCam();S.dlg=null;scanFor=null;if($('dlg').open)$('dlg').close()}
 const orte=(id,o)=>`<div class="orte">${['Lager','Lager Halle','ZAW CR',...CARS].map(k=>`<button data-a="${CARS.includes(k)?'sitz':'move'}" data-id="${id}" data-v="${k}" class="${place(o)===k?'on':CARS.includes(k)?'car':k==='ZAW CR'?'zaw':''}">${k}</button>`).join('')}${items.get(id).art==='Maske'?`<button data-a="brille" data-id="${id}" class="${o===BR?'on':''}">${BR}</button>`:''}</div><button class="btn full" data-a="andort" data-id="${id}">Anderer Ort</button>`;
+/* Frühere Lagerorte aus dem Protokoll. Eine montierte Flasche folgt dem Ort ihres Geräts. */
+const tagD=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+function wechsel(x){
+  const n=norm(x.nr),platt=s=>{s=String(s||'').replace(/\s+/g,' ').trim();return s==='leer'?'':s},aus=[];
+  const teile=t=>{const f=[];for(const[,k,a,b]of t.matchAll(/(?:^|, )(Lagerort|Montiert an|Zugeordnetes Gerät):\s*(.*?)\s*→\s*(.*?)\s*(?=, [^,:→]+:|$)/g))f.push({f:k==='Lagerort'?'ort':'geraet',alt:platt(a),neu:platt(b)});return f};
+  for(const l of logs){if(!l.ts||norm(l.nr)!==n)continue;const t=platt(l.text),art=t.match(/(?:^|, )Art:.*?→ ?(Gerät|Maske|Flasche|Filter)/)?.[1];
+    if(art&&art!==x.art)continue; /* dieselbe Nummer war früher einmal bei einem anderen Teil eingetragen */
+    const f=teile(t);if(f.length)aus.push({ts:l.ts,was:l.was,f})}
+  for(const o of queue){if(o.id!==x.id||o.konflikt||o.fehler)continue;const f=(o.felder||[]).filter(f=>f.f==='ort'||f.f==='geraet').map(f=>({f:f.f,alt:platt(f.alt),neu:platt(f.neu)}));if(f.length)aus.push({ts:o.ts,was:o.was,f})}
+  aus.sort((a,b)=>a.ts-b.ts);const r=[];
+  for(const e of aus){const v=r[r.length-1]; /* Zurückgenommenes zählt nicht als Aufenthalt */
+    if(e.was==='Rückgängig'&&v&&e.f.length===v.f.length&&e.f.every(a=>v.f.some(b=>b.f===a.f&&b.alt===a.neu&&b.neu===a.alt)))r.pop();else r.push(e)}
+  return r}
+function verlauf(x){
+  const ev=wechsel(x),jetzt={ort:x.ort||'',geraet:x.geraet||''},erst=f=>{for(const e of ev){const a=e.f.find(a=>a.f===f);if(a)return a.alt}return jetzt[f]};
+  let c={ort:erst('ort'),geraet:erst('geraet')},von=null;const roh=[],zu=bis=>roh.push({...c,von,bis});
+  for(const e of ev){const a={...c},b={...c};e.f.forEach(f=>{a[f.f]=f.alt;b[f.f]=f.neu});
+    if(a.ort!==c.ort||a.geraet!==c.geraet){zu(null);c=a;von=null} /* Lücke im Protokoll */
+    zu(e.ts);c=b;von=e.ts}
+  if(c.ort!==jetzt.ort||c.geraet!==jetzt.geraet){zu(null);c=jetzt;von=null}zu(null);
+  const r=[];for(const s of roh){const g=s.geraet&&byNr(s.geraet);
+    const t=g&&g.id!==x.id&&!g.geraet?verlauf(g).filter(d=>(d.bis??1/0)>(s.von??-1/0)&&(d.von??-1/0)<(s.bis??1/0)).map(d=>({ort:d.ort,von:s.von===null?d.von:d.von===null?s.von:Math.max(s.von,d.von),bis:s.bis===null?d.bis:d.bis===null?s.bis:Math.min(s.bis,d.bis)})):[{ort:s.ort,von:s.von,bis:s.bis}];
+    for(const e of t){const v=r[r.length-1];if(v&&v.ort===e.ort)v.bis=e.bis;else r.push({...e})}}
+  return r.filter((s,i)=>s.ort||i===r.length-1)}
+const spanne=s=>{const a=s.von&&tagD(s.von),b=s.bis&&tagD(s.bis);return a&&b?a===b?'am '+a:a+' bis '+b:b?'bis '+b:a?'ab '+a:'Datum unbekannt'};
+function zawInfo(v){
+  const i=v.findLastIndex?v.findLastIndex(s=>/^ZAW/i.test(s.ort)):v.map(s=>/^ZAW/i.test(s.ort)).lastIndexOf(true),s=v[i],t=Math.min(...logs.filter(l=>l.ts).map(l=>l.ts));
+  return!s?'Nicht bei ZAW CR'+(isFinite(t)?', seit das Protokoll am '+tagD(t)+' beginnt.':' laut Protokoll.'):i===v.length-1?'Steht jetzt bei ZAW CR'+(s.von?', seit '+tagD(s.von):'')+'.':'Zuletzt bei ZAW CR: '+spanne(s)+'.'}
 function detail(id){
-  const x=items.get(id);if(!x)return shut();const o=ort(x),fl=all().filter(y=>y.geraet===x.nr);
-  sheet(x.nr,`<div><p class="mut">${esc(x.art)}${x.geraet?', montiert an '+esc(x.geraet):''}</p><h2>${esc(o||'Ohne Lagerort')}${o===BR&&x.notiz?', '+esc(x.notiz):''}</h2></div>
+  const x=items.get(id);if(!x)return shut();const o=ort(x),fl=all().filter(y=>y.geraet===x.nr),v=verlauf(x),vor=v.slice(0,-1).slice(-2).reverse(),seit=v[v.length-1].von,zi=zawInfo(v),ab=due(x).filter(t=>t.n<0&&t.f!=='monat');
+  sheet(x.nr,`<div><p class="mut">${esc(x.art)}${x.geraet?', montiert an '+esc(x.geraet):''}</p><h2>${esc(o||'Ohne Lagerort')}${o===BR&&x.notiz?', '+esc(x.notiz):''}</h2>${seit?`<p class="mut">seit ${tagD(seit)}</p>`:''}</div>
+  ${ab.length?`<div style="border:2px solid var(--red);border-radius:10px;padding:12px 14px">${ab.map(t=>`<p class="err">${FELD[t.f]}: Termin am ${de(t.d)} überschritten</p>`).join('')}<p>${esc(zi)}</p></div>`:''}
   <div><h3 style="margin-bottom:8px">Umlagern nach</h3><div style="display:grid;gap:8px">${orte(id,o)}</div></div>
   <div class="row">${x.art==='Gerät'?`<button class="btn pri" data-a="kurz" data-id="${id}">Kurzprüfung eintragen</button>`:''}<button class="btn" data-a="tauschmit" data-id="${id}">Tauschen</button><button class="btn" data-a="edit" data-id="${id}">Bearbeiten</button></div>
+  <div><h3>Vorherige Lagerorte</h3>${vor.length?`<dl>${vor.map(s=>`<dt style="color:inherit">${esc(s.ort)}</dt><dd>${spanne(s)}</dd>`).join('')}</dl>`:'<p style="padding-top:6px">Noch kein Ortswechsel im Protokoll.</p>'}${ab.length?'':`<p class="mut" style="padding-top:8px">${esc(zi)}</p>`}</div>
   <dl>${FOR[x.art].filter(f=>f!=='ort').map(f=>{const c=FELD[f]&&x[f]?tag(days(x[f])):'';return`<dt>${NAME[f]}</dt><dd>${c?`<span class="tag ${c}">`:''}${esc(show(f,x[f])||'–')}${c?'</span>':''}</dd>`}).join('')}</dl>
   ${fl.length?`<div><h3>Montierte Flasche</h3>${fl.map(y=>row(y,de(y.zaw)||'kein Termin',y.zaw?tag(days(y.zaw)):'','Flasche')).join('')}</div>`:''}
   <p class="mut">Zuletzt geändert ${x.am?esc(new Date(x.am).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})):''}${x.von?' von '+esc(x.von):''}</p>`,{t:'detail',id})}

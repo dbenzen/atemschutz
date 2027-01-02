@@ -1,5 +1,5 @@
 /* Hält die App auf dem Handy bereit, damit sie auch ohne Netz startet. Bei jeder neuen Version die Nummer erhöhen. */
-const V='atemschutz-2',FREMD='atemschutz-fremd-1';
+const V='atemschutz-3',FREMD='atemschutz-fremd-1';
 const EIGEN=['./','index.html','app.js','config.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-rund.png'];
 const EXTRA=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
 const HOSTS=['cdn.jsdelivr.net','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];
